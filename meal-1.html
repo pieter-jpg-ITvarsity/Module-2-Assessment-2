@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>My Recipe Book</title>
+        <meta charset="UTF-8" />
+        <link rel="stylesheet" href="style.css">
+        
+    </head>
+    <body class="body-home">
+        <div id="home">
+            
+            <a href="index.html"><img src="images/148a15b2-b571-4ce4-8057-24ae0f65bbcf.png" id="home-logo-img"></a>
+            
+            
+            <div class="home-menu">
+                
+                <a href="meals.html" class="home-menu-item">
+                    <p>Main Meal</p>
+                </a>
+
+            </div>
+            
+            <div class="starters">
+                <div class="menu-section">
+        <div class="menu-header">
+          <h1>✦ Main course ✦</h1>
+          <div class="sub">artisanal Main Meals · inspired by garden & fire</div>
+        </div>
+          <div class="order-card">
+    <div class="meal-grid">
+        <div class="meal-media">
+            <img src="images/pap-and-wors.jpg">
+        </div>
+        <div class="meal-details">
+            <div class="meal-name"> Pap & Wors</div>
+            
+            <div class="price-serving">
+                <span class="price">R49.99 <small>ZAR</small></span>
+                <span class="serving-size">🍽️ Serving size: Big portion of Pap + 300g Wors</span>
+            </div>
+            
+            <div class="description">
+                <span>✨</span> <strong>Pap & Wors</strong> — Pap (short for "mieliepap") is a traditional South African maize porridge, 
+                similar to polenta or grits. It's made from finely ground white cornmeal and cooked until it reaches a smooth, creamy consistency.
+
+                Wors (short for "boerewors") is a savory, coiled South African sausage made from beef, pork, 
+                or lamb, seasoned with coriander, cloves, black pepper, and nutmeg.
+            </div>
+            
+            <!-- CUSTOM CHECKBOX LIST - CLICK ANYWHERE INCLUDING PRICE -->
+            <div class="extras-section">
+                <h3>✨ Add extras to your meal <span id="extrasCounter" class="selected-count">0</span></h3>
+                <div class="extras-checklist" id="extrasList">
+                    <div class="extra-item" data-extra-id="extra1">
+                        <input type="checkbox" id="extra1" data-name="Extra Boerewors" data-price="28.50">
+                        <span class="custom-checkbox">
+                            <span class="checkmark"></span>
+                        </span>
+                        <label for="extra1">
+                            <span>Extra Boerewors	Add an extra coil of traditional South African boerewors sausage</span>
+                            <span class="extra-price">+R28.50</span>
+                        </label>
+                    </div>
+                    <div class="extra-item" data-extra-id="extra2">
+                        <input type="checkbox" id="extra2" data-name="Rich Tomato & Onion Gravy" data-price="15.00">
+                        <span class="custom-checkbox">
+                            <span class="checkmark"></span>
+                        </span>
+                        <label for="extra2">
+                            <span>Rich Tomato & Onion Gravy (Smoor) - Extra serving of slow-cooked tomato and onion relish, infused with garlic and spices</span>
+                            <span class="extra-price">+R15.00</span>
+                        </label>
+                    </div>
+                    <div class="extra-item" data-extra-id="extra3">
+                        <input type="checkbox" id="extra3" data-name="Chakalaka" data-price="18.00">
+                        <span class="custom-checkbox">
+                            <span class="checkmark"></span>
+                        </span>
+                        <label for="extra3">
+                            <span>Chakalaka - Spicy South African vegetable relish with beans, carrots, and peppers — adds a fiery kick</span>
+                            <span class="extra-price">+R18.00</span>
+                        </label>
+                    </div>
+                    <div class="extra-item" data-extra-id="extra4">
+                        <input type="checkbox" id="extra4" data-name="Grilled Onions & Peppers" data-price="12.00">
+                        <span class="custom-checkbox">
+                            <span class="checkmark"></span>
+                        </span>
+                        <label for="extra4">
+                            <span>Grilled Onions & Peppers - Caramelized onions and bell peppers, lightly charred for extra flavor</span>
+                            <span class="extra-price">+R12.00</span>
+                        </label>
+                    </div>
+                    <div class="extra-item" data-extra-id="extra5">
+                        <input type="checkbox" id="extra5" data-name="Cheese Pap" data-price="20.00">
+                        <span class="custom-checkbox">
+                            <span class="checkmark"></span>
+                        </span>
+                        <label for="extra5">
+                            <span>Cheese Pap - Creamy pap mixed with melted cheddar cheese for a richer, indulgent texture</span>
+                            <span class="extra-price">+R20.00</span>
+                        </label>
+                    </div>
+                    <div class="extra-item" data-extra-id="extra6">
+                        <input type="checkbox" id="extra6" data-name="Fried Egg" data-price="10.00">
+                        <span class="custom-checkbox">
+                            <span class="checkmark"></span>
+                        </span>
+                        <label for="extra6">
+                            <span>Fried Egg - Sunside-up or over-easy egg, perfect for dipping the wors and pap</span>
+                            <span class="extra-price">+R10.00</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Dynamic total display -->
+                <div class="total-section" id="totalSection">
+                    <span>💰 Meal total:</span>
+                    <span class="total-amount" id="totalAmount">R49.99</span>
+                </div>
+            </div>
+            
+            <form id="orderForm">
+                <div class="form-group">
+                    <label for="specialNotes">
+                        <span>📝</span> Additional notes / special requests
+                    </label>
+                    <textarea 
+                        id="specialNotes" 
+                        name="specialNotes" 
+                        rows="2" 
+                        class="note-input" 
+                        placeholder="e.g., extra basil, no salt, gluten-free option, extra balsamic glaze..."
+                    ></textarea>
+                </div>
+                <button type="button" id="placeOrderBtn" class="order-btn">
+                    🛎️ Place Order
+                </button>
+            </form>
+            <p style="font-size: 0.75rem; text-align: center; margin-top: 1rem; color: #b19478;">
+                ⭐ Click anywhere on an item (including the price) to select — watch the tick appear!
+            </p>
+        </div>
+    </div>
+</div>
+<div id="toastNotification" class="toast-message"></div>
+
+<script>
+    (function() {
+        // Meal details - UPDATED TO RAND
+        const basePrice = 49.99;
+        const mealName = "Burrata Caprese";
+        const servingSize = "200g burrata + heirloom tomatoes";
+        const currencySymbol = "R";
+        
+        // DOM elements
+        const extraItems = document.querySelectorAll('.extra-item');
+        const totalAmountSpan = document.getElementById('totalAmount');
+        const orderButton = document.getElementById('placeOrderBtn');
+        const notesTextarea = document.getElementById('specialNotes');
+        const toast = document.getElementById('toastNotification');
+        const extrasCounter = document.getElementById('extrasCounter');
+        
+        let currentExtras = [];
+        
+        // Function to create ripple effect
+        function createRipple(event, element) {
+            const ripple = document.createElement('span');
+            ripple.classList.add('ripple');
+            const rect = element.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = event.clientX - rect.left - size / 2;
+            const y = event.clientY - rect.top - size / 2;
+            ripple.style.width = ripple.style.height = `${size}px`;
+            ripple.style.left = `${x}px`;
+            ripple.style.top = `${y}px`;
+            element.appendChild(ripple);
+            setTimeout(() => {
+                ripple.remove();
+            }, 600);
+        }
+        
+        // Update total price and counter
+        function updateTotal() {
+            let extrasTotal = 0;
+            const selectedExtras = [];
+            let selectedCount = 0;
+            
+            document.querySelectorAll('.extra-item input[type="checkbox"]').forEach(checkbox => {
+                if (checkbox.checked) {
+                    const price = parseFloat(checkbox.dataset.price);
+                    extrasTotal += price;
+                    selectedExtras.push({
+                        name: checkbox.dataset.name,
+                        price: price
+                    });
+                    selectedCount++;
+                }
+            });
+            
+            currentExtras = selectedExtras;
+            const grandTotal = basePrice + extrasTotal;
+            totalAmountSpan.textContent = `${currencySymbol}${grandTotal.toFixed(2)}`;
+            extrasCounter.textContent = selectedCount;
+            
+            // Add bounce animation to counter when it changes
+            if (selectedCount > 0) {
+                extrasCounter.style.animation = 'pop 0.3s ease';
+                setTimeout(() => {
+                    extrasCounter.style.animation = '';
+                }, 300);
+            }
+            
+            return { grandTotal, selectedExtras, selectedCount };
+        }
+        
+        // Toggle checkbox with animation
+        function toggleExtra(extraItem, event) {
+            const checkbox = extraItem.querySelector('input[type="checkbox"]');
+            if (checkbox) {
+                // Create ripple effect on click
+                createRipple(event, extraItem);
+                
+                // Toggle the checkbox
+                checkbox.checked = !checkbox.checked;
+                
+                // Trigger change event
+                const changeEvent = new Event('change', { bubbles: true });
+                checkbox.dispatchEvent(changeEvent);
+                
+                // Add a little bounce animation to the item
+                extraItem.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    extraItem.style.transform = '';
+                }, 150);
+                
+                // Show toast feedback
+                const extraName = checkbox.dataset.name;
+                if (checkbox.checked) {
+                    showToastMessage(`✓ Added: ${extraName} +${currencySymbol}${parseFloat(checkbox.dataset.price).toFixed(2)}`, 1200);
+                } else {
+                    showToastMessage(`✗ Removed: ${extraName}`, 1200);
+                }
+            }
+        }
+        
+        // Add click handlers to each extra item (click anywhere including price)
+        extraItems.forEach(item => {
+            item.addEventListener('click', function(event) {
+                // Don't trigger if clicking on the checkbox itself (to avoid double toggle)
+                // But since checkbox is hidden, this is fine
+                toggleExtra(this, event);
+            });
+        });
+        
+        // Also handle checkbox change events for updating totals
+        document.querySelectorAll('.extra-item input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                updateTotal();
+            });
+        });
+        
+        // Toast notification helper
+        let toastTimeout = null;
+        function showToastMessage(message, duration = 2500) {
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toast.style.opacity = '1';
+            toast.style.transform = 'translateX(-50%) scale(1)';
+            toast.textContent = message;
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(-50%) scale(0.9)';
+            }, duration);
+        }
+        
+        // Generate order summary
+        function placeOrder() {
+            const { grandTotal, selectedExtras, selectedCount } = updateTotal();
+            const extraNotes = notesTextarea.value.trim();
+            
+            // Build beautiful order summary
+            let summary = `🍽️ ORDER CONFIRMATION\n━━━━━━━━━━━━━━━━━━━━━━━━━\n\n`;
+            summary += `📌 MAIN DISH:\n   ${mealName}\n   Base price: ${currencySymbol}${basePrice.toFixed(2)}\n   Serving: ${servingSize}\n\n`;
+            
+            // Add selected extras if any
+            if (selectedExtras.length > 0) {
+                summary += `✨ SELECTED EXTRAS (${selectedCount}):\n`;
+                selectedExtras.forEach((extra, index) => {
+                    const checkmark = index === selectedExtras.length - 1 ? '└─' : '├─';
+                    const priceStr = `+${currencySymbol}${extra.price.toFixed(2)}`;
+                    const nameStr = extra.name.length > 35 ? extra.name.substring(0, 32) + '...' : extra.name;
+                    summary += `   ${checkmark} ${nameStr.padEnd(38)} ${priceStr}\n`;
+                });
+                summary += `\n`;
+            } else {
+                summary += `✨ No extras selected\n\n`;
+            }
+            
+            // Add subtotal and total
+            const extrasSum = selectedExtras.reduce((sum, e) => sum + e.price, 0);
+            summary += `━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+            summary += `💰 Subtotal: ${currencySymbol}${basePrice.toFixed(2)}`;
+            if (extrasSum > 0) {
+                summary += ` + ${currencySymbol}${extrasSum.toFixed(2)} (extras)`;
+            }
+            summary += `\n`;
+            summary += `💵 TOTAL AMOUNT: ${currencySymbol}${grandTotal.toFixed(2)}\n`;
+            summary += `━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+            
+            // Add special notes
+            if (extraNotes) {
+                summary += `\n📝 SPECIAL REQUESTS:\n   "${extraNotes}"\n\n`;
+            } else {
+                summary += `\n📝 No special requests\n\n`;
+            }
+            
+            summary += `✅ ORDER PLACED SUCCESSFULLY!\n⏱️ Estimated wait: 15-20 minutes\n🙏 Thank you for dining at Fire & Steak!`;
+            
+            // Show order summary in alert
+            alert(summary);
+            
+            // Show toast confirmation with celebration
+            if (selectedCount > 0) {
+                showToastMessage(`🎉 Order placed! ${selectedCount} extra${selectedCount > 1 ? 's' : ''} selected. Total: ${currencySymbol}${grandTotal.toFixed(2)}`);
+            } else {
+                showToastMessage(`✅ Order placed! Total: ${currencySymbol}${grandTotal.toFixed(2)}`);
+            }
+            
+            // Optional: console log for debugging
+            console.log('Order Details:', {
+                meal: mealName,
+                basePrice: basePrice,
+                extras: selectedExtras,
+                total: grandTotal,
+                specialRequests: extraNotes,
+                timestamp: new Date().toLocaleString()
+            });
+        }
+        
+        // Attach click event to order button with animation
+        orderButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            orderButton.style.transform = 'scale(0.96)';
+            setTimeout(() => {
+                orderButton.style.transform = '';
+            }, 150);
+            placeOrder();
+        });
+        
+        // Allow Ctrl+Enter in textarea to place order
+        notesTextarea.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && e.ctrlKey) {
+                e.preventDefault();
+                placeOrder();
+            }
+        });
+        
+        // Initialize total display and counter
+        updateTotal();
+        
+        // Add a small welcome toast
+        setTimeout(() => {
+            showToastMessage('✨ Click anywhere on an extra (including the price) to select it!', 2500);
+        }, 500);
+    })();
+</script>
+        <footer>
+          🌱 each starter crafted with seasonal ingredients · ask your server about wine pairings
+        </footer>
+      </div>
+            </div>
+            
+        </div>
+    </body>
+</html>

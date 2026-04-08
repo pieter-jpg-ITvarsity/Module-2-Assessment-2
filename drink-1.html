@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>My Recipe Book</title>
+        <meta charset="UTF-8" />
+        <link rel="stylesheet" href="style.css">
+        
+    </head>
+    <body class="body-home">
+        <div id="home">
+            
+            <img src="images/148a15b2-b571-4ce4-8057-24ae0f65bbcf.png" id="home-logo-img">
+            
+            
+            <div class="home-menu">
+
+                <a href="drinks.html" class="home-menu-item">
+                    <p>Drinks</p>
+                </a>
+            </div>
+         </div>
+             <div class="drinks-container">
+        <div class="drinks-header">
+            <h1>🍸 Drinks Menu</h1>
+            <div class="sub">crafted cocktails · premium spirits · refreshing mocktails</div>
+        </div>
+        <div class="drinks-grid" id="drinksGrid"></div>
+    </div>
+
+    <div class="cart-summary" id="cartSummary">
+        <span>🛒</span>
+        <span id="cartItemCount">0</span> items
+        <span id="cartTotalAmount">R0.00</span>
+        <button class="clear-cart" id="clearCartBtn" style="background:rgba(255,255,255,0.2); border:none; color:white; padding:0.2rem 0.6rem; border-radius:30px; cursor:pointer;">Clear</button>
+    </div>
+
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🛒 Your Order</h3>
+                <button class="close-modal" id="closeModalBtn">&times;</button>
+            </div>
+            <div id="modalCartItems"></div>
+            <div class="modal-total" id="modalTotalAmount" style="font-size:1.2rem; font-weight:800; color:#b48c5c; text-align:right; margin-top:1rem; padding-top:1rem; border-top:2px solid #f0e4d4;">Total: R0.00</div>
+            <button id="checkoutBtn" class="buy-btn" style="margin-top:1rem; width:100%;">✅ Confirm Order</button>
+        </div>
+    </div>
+
+    <div id="toastMessage" class="toast-message"></div>
+
+    <script>
+        // Drink Data
+        const drinks = [
+            {
+                id: 1,
+                name: "Espresso Martini",
+                description: "Rich vodka, fresh espresso, coffee liqueur",
+                basePrice: 65.00,
+                image: "https://images.pexels.com/photos/3020919/pexels-photo-3020919.jpeg?auto=compress&cs=tinysrgb&w=600",
+                extras: [
+                    { name: "Extra espresso shot", price: 8.50 },
+                    { name: "Chocolate shavings", price: 5.00 },
+                    { name: "Vanilla syrup", price: 6.00 },
+                    { name: "Caramel drizzle", price: 5.50 },
+                    { name: "Whipped cream topping", price: 7.00 }
+                ]
+            },
+            {
+                id: 2,
+                name: "Mojito",
+                description: "Fresh mint, lime, white rum, soda water",
+                basePrice: 58.00,
+                image: "https://images.pexels.com/photos/2073823/pexels-photo-2073823.jpeg?auto=compress&cs=tinysrgb&w=600",
+                extras: [
+                    { name: "Extra fresh mint", price: 4.50 },
+                    { name: "Passion fruit purée", price: 8.00 },
+                    { name: "Ginger syrup", price: 6.00 },
+                    { name: "Fresh berries", price: 7.50 },
+                    { name: "Coconut rum upgrade", price: 10.00 }
+                ]
+            },
+            {
+                id: 3,
+                name: "Virgin Strawberry Daiquiri",
+                description: "Fresh strawberries, lime, sugar cane (non-alcoholic)",
+                basePrice: 45.00,
+                image: "https://images.pexels.com/photos/338713/pexels-photo-338713.jpeg?auto=compress&cs=tinysrgb&w=600",
+                extras: [
+                    { name: "Fresh strawberry slices", price: 6.00 },
+                    { name: "Mango purée swirl", price: 7.00 },
+                    { name: "Coconut cream", price: 8.00 },
+                    { name: "Sparkling water top", price: 4.00 },
+                    { name: "Fresh basil leaves", price: 5.00 }
+                ]
+            },
+            {
+                id: 4,
+                name: "Old Fashioned",
+                description: "Bourbon, bitters, sugar cube, orange zest",
+                basePrice: 72.00,
+                image: "https://images.pexels.com/photos/1079504/pexels-photo-1079504.jpeg?auto=compress&cs=tinysrgb&w=600",
+                extras: [
+                    { name: "Premium bourbon upgrade", price: 15.00 },
+                    { name: "Luxardo cherry", price: 8.00 },
+                    { name: "Orange peel twist", price: 4.00 },
+                    { name: "Smoked cinnamon stick", price: 6.00 },
+                    { name: "Chocolate bitters", price: 5.00 }
+                ]
+            },
+            {
+                id: 5,
+                name: "Aperol Spritz",
+                description: "Aperol, prosecco, soda water, orange slice",
+                basePrice: 62.00,
+                image: "https://images.pexels.com/photos/1728857/pexels-photo-1728857.jpeg?auto=compress&cs=tinysrgb&w=600",
+                extras: [
+                    { name: "Fresh orange slices", price: 5.00 },
+                    { name: "Blood orange syrup", price: 7.00 },
+                    { name: "Rosemary sprig", price: 4.50 },
+                    { name: "Extra prosecco", price: 12.00 },
+                    { name: "Edible flower garnish", price: 6.00 }
+                ]
+            },
+            {
+                id: 6,
+                name: "Pinot Noir",
+                description: "Elegant red wine with notes of cherry and spice",
+                basePrice: 55.00,
+                image: "https://images.pexels.com/photos/1283219/pexels-photo-1283219.jpeg?auto=compress&cs=tinysrgb&w=600",
+                extras: [
+                    { name: "Cheese pairing board", price: 25.00 },
+                    { name: "Dark chocolate squares", price: 12.00 },
+                    { name: "Olive & nut mix", price: 15.00 },
+                    { name: "Decanter service", price: 8.00 },
+                    { name: "Premium vintage upgrade", price: 20.00 }
+                ]
+            }
+        ];
+
+        let cart = [];
+
+        function showToast(message) {
+            const toast = document.getElementById('toastMessage');
+            toast.textContent = message;
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 2000);
+        }
+
+        function updateCartUI() {
+            const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const total = cart.reduce((sum, item) => sum + item.totalPrice, 0);
+            document.getElementById('cartItemCount').textContent = itemCount;
+            document.getElementById('cartTotalAmount').textContent = `R${total.toFixed(2)}`;
+        }
+
+        function calculateDrinkTotal(drinkId) {
+            const drink = drinks.find(d => d.id === drinkId);
+            const quantity = parseInt(document.getElementById(`qty-${drinkId}`).value);
+            
+            // Get all checked extras for this drink
+            let extrasTotal = 0;
+            const checkboxes = document.querySelectorAll(`.extras-${drinkId}:checked`);
+            checkboxes.forEach(cb => {
+                extrasTotal += parseFloat(cb.dataset.price);
+            });
+            
+            const totalPerUnit = drink.basePrice + extrasTotal;
+            const totalWithQty = totalPerUnit * quantity;
+            
+            // Update the price display
+            document.getElementById(`price-${drinkId}`).textContent = `R${totalPerUnit.toFixed(2)}`;
+            
+            // Update the item total display
+            if (quantity > 1) {
+                document.getElementById(`item-total-${drinkId}`).textContent = `Total: R${totalWithQty.toFixed(2)} (${quantity}x)`;
+            } else {
+                document.getElementById(`item-total-${drinkId}`).textContent = '';
+            }
+            
+            return { totalPerUnit, extrasTotal, quantity };
+        }
+
+        function addToCart(drinkId) {
+            const drink = drinks.find(d => d.id === drinkId);
+            const quantity = parseInt(document.getElementById(`qty-${drinkId}`).value);
+            
+            // Get selected extras
+            const selectedExtras = [];
+            const checkboxes = document.querySelectorAll(`.extras-${drinkId}:checked`);
+            checkboxes.forEach(cb => {
+                selectedExtras.push({
+                    name: cb.dataset.name,
+                    price: parseFloat(cb.dataset.price)
+                });
+            });
+            
+            const extrasTotal = selectedExtras.reduce((sum, e) => sum + e.price, 0);
+            const totalPerUnit = drink.basePrice + extrasTotal;
+            const totalPrice = totalPerUnit * quantity;
+            
+            cart.push({
+                id: Date.now(),
+                drinkName: drink.name,
+                quantity: quantity,
+                extras: selectedExtras,
+                totalPrice: totalPrice
+            });
+            
+            updateCartUI();
+            showToast(`✓ Added ${quantity}x ${drink.name} to cart`);
+        }
+
+        function renderDrinks() {
+            const grid = document.getElementById('drinksGrid');
+            grid.innerHTML = '';
+            
+            drinks.forEach(drink => {
+                const card = document.createElement('div');
+                card.className = 'drink-card';
+                card.innerHTML = `
+                    <div class="drink-image">
+                        <img src="${drink.image}" alt="${drink.name}" onerror="this.src='https://placehold.co/600x400/f0e4d4/7f6b4f?text=${drink.name}'">
+                        <span class="drink-badge">${drink.basePrice > 60 ? 'PREMIUM' : 'CLASSIC'}</span>
+                    </div>
+                    <div class="drink-info">
+                        <div class="drink-name">${drink.name}</div>
+                        <div class="drink-description">${drink.description}</div>
+                        <div class="drink-price">R${drink.basePrice.toFixed(2)}</div>
+                        
+                        <div class="extras-section">
+                            <div class="extras-title">✨ Add extras</div>
+                            <div class="extras-list" id="extras-list-${drink.id}">
+                                ${drink.extras.map((extra, idx) => `
+                                    <div class="extra-item">
+                                        <input type="checkbox" 
+                                               class="extras-${drink.id}" 
+                                               id="extra-${drink.id}-${idx}"
+                                               data-name="${extra.name}"
+                                               data-price="${extra.price}">
+                                        <label for="extra-${drink.id}-${idx}">
+                                            <span>${extra.name}</span>
+                                            <span class="extra-price">+R${extra.price.toFixed(2)}</span>
+                                        </label>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        
+                        <div class="order-section">
+                            <div class="quantity-selector">
+                                <button class="qty-btn" data-drink="${drink.id}" data-change="-1">-</button>
+                                <input type="number" id="qty-${drink.id}" value="1" min="1" style="width:50px; text-align:center; border:none; font-size:1rem; font-weight:600; background:transparent;">
+                                <button class="qty-btn" data-drink="${drink.id}" data-change="1">+</button>
+                            </div>
+                            <button class="buy-btn" data-drink="${drink.id}">
+                                🛍️ Buy Now · <span id="price-${drink.id}">R${drink.basePrice.toFixed(2)}</span>
+                            </button>
+                        </div>
+                        <div class="item-total" id="item-total-${drink.id}"></div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            
+            // Add event listeners after rendering
+            addAllEventListeners();
+        }
+        
+        function addAllEventListeners() {
+            // Quantity buttons
+            document.querySelectorAll('.qty-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    const drinkId = parseInt(this.dataset.drink);
+                    const change = parseInt(this.dataset.change);
+                    const qtyInput = document.getElementById(`qty-${drinkId}`);
+                    let newQty = parseInt(qtyInput.value) + change;
+                    if (newQty < 1) newQty = 1;
+                    qtyInput.value = newQty;
+                    calculateDrinkTotal(drinkId);
+                });
+            });
+            
+            // Quantity input manual change
+            drinks.forEach(drink => {
+                const qtyInput = document.getElementById(`qty-${drink.id}`);
+                if (qtyInput) {
+                    qtyInput.addEventListener('change', function() {
+                        calculateDrinkTotal(drink.id);
+                    });
+                }
+            });
+            
+            // Checkbox change events
+            drinks.forEach(drink => {
+                const checkboxes = document.querySelectorAll(`.extras-${drink.id}`);
+                checkboxes.forEach(checkbox => {
+                    checkbox.addEventListener('change', function() {
+                        calculateDrinkTotal(drink.id);
+                        const extraName = this.dataset.name;
+                        const extraPrice = parseFloat(this.dataset.price);
+                        if (this.checked) {
+                            showToast(`✨ Added: ${extraName} (+R${extraPrice.toFixed(2)})`);
+                        } else {
+                            showToast(`✗ Removed: ${extraName}`);
+                        }
+                    });
+                });
+            });
+            
+            // Buy buttons
+            document.querySelectorAll('.buy-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const drinkId = parseInt(this.dataset.drink);
+                    addToCart(drinkId);
+                });
+            });
+        }
+
+        // Cart Modal Functions
+        function showCartModal() {
+            const modal = document.getElementById('cartModal');
+            const modalItems = document.getElementById('modalCartItems');
+            const total = cart.reduce((sum, item) => sum + item.totalPrice, 0);
+            
+            if (cart.length === 0) {
+                modalItems.innerHTML = '<p style="text-align:center; color:#7f6b4f;">Your cart is empty. Add some drinks! 🍹</p>';
+            } else {
+                modalItems.innerHTML = cart.map((item, index) => `
+                    <div class="cart-item">
+                        <div>
+                            <strong>${item.quantity}x ${item.drinkName}</strong>
+                            ${item.extras.length > 0 ? `<br><small style="color:#b48c5c;">+ ${item.extras.map(e => e.name).join(', ')}</small>` : ''}
+                        </div>
+                        <div>R${item.totalPrice.toFixed(2)}</div>
+                    </div>
+                `).join('');
+            }
+            
+            document.getElementById('modalTotalAmount').textContent = `Total: R${total.toFixed(2)}`;
+            modal.style.display = 'flex';
+        }
+        
+        function closeModal() {
+            document.getElementById('cartModal').style.display = 'none';
+        }
+        
+        function checkout() {
+            if (cart.length === 0) {
+                showToast('Your cart is empty!');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + item.totalPrice, 0);
+            const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            let summary = `🍸 ORDER SUMMARY\n━━━━━━━━━━━━━━━━━━━━\n\n`;
+            cart.forEach((item, idx) => {
+                summary += `${idx+1}. ${item.quantity}x ${item.drinkName}\n`;
+                if (item.extras.length > 0) {
+                    summary += `   Extras: ${item.extras.map(e => e.name).join(', ')}\n`;
+                }
+                summary += `   Subtotal: R${item.totalPrice.toFixed(2)}\n\n`;
+            });
+            summary += `━━━━━━━━━━━━━━━━━━━━\n`;
+            summary += `Total items: ${itemCount}\n`;
+            summary += `GRAND TOTAL: R${total.toFixed(2)}\n`;
+            summary += `━━━━━━━━━━━━━━━━━━━━\n`;
+            summary += `✅ Order placed successfully!\nThank you for your order!`;
+            
+            alert(summary);
+            cart = [];
+            updateCartUI();
+            closeModal();
+        }
+        
+        function clearCart() {
+            cart = [];
+            updateCartUI();
+            showToast('Cart cleared');
+            closeModal();
+        }
+        
+        // Initialize
+        renderDrinks();
+        
+        // Cart event listeners
+        document.getElementById('cartSummary').addEventListener('click', (e) => {
+            if (e.target.id !== 'clearCartBtn') {
+                showCartModal();
+            }
+        });
+        document.getElementById('clearCartBtn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            clearCart();
+        });
+        document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+        document.getElementById('checkoutBtn').addEventListener('click', checkout);
+        window.addEventListener('click', (e) => {
+            if (e.target === document.getElementById('cartModal')) closeModal();
+        });
+    </script>
+        
+    </body>
+</html>

@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>My Recipe Book</title>
+        <meta charset="UTF-8" />
+        <link rel="stylesheet" href="style-2.css">
+        
+    </head>
+    <body class="body-home">
+        <div id="home">
+            
+            <a href="index.html"><img src="images/148a15b2-b571-4ce4-8057-24ae0f65bbcf.png" id="home-logo-img"></a>
+            
+            
+            <div class="home-menu">
+
+                <a href="drinks.html" class="home-menu-item">
+                    <p>Drinks</p>
+                </a>
+            </div>
+         </div>
+           <div class="drinks-container">
+        <div class="drinks-header">
+            <h1>🍸 Crafted Cocktails</h1>
+            <div class="sub">premium spirits · fresh ingredients · signature creations</div>
+        </div>
+
+        <div class="drinks-grid">
+            <!-- Drink 1: Espresso Martini -->
+            <div class="drink-card" data-drink-id="1" data-drink-name="Espresso Martini" data-base-price="65.00">
+                <div class="drink-image-container">
+                    <img class="drink-image" src="images/espresso-martini.jpg.webp" alt="Espresso Martini" onerror="this.parentElement.style.background='linear-gradient(135deg, #f5e6d3, #e8d4bc)'; this.style.display='none'; this.parentElement.innerHTML='<div style=\'display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;\'><div style=\'font-size:4em;\'>☕🍸</div><div style=\'color:#8b7355;margin-top:10px;\'>Espresso Martini</div><div style=\'font-size:0.8em;color:#b48c5c;\'>📸 Image coming soon</div></div>' + (this.parentElement.querySelector('.drink-badge') ? this.parentElement.querySelector('.drink-badge').outerHTML : '') + (this.parentElement.querySelector('.drink-icon-overlay') ? this.parentElement.querySelector('.drink-icon-overlay').outerHTML : '')">
+                    <span class="drink-badge">PREMIUM</span>
+                    <div class="drink-icon-overlay">☕</div>
+                </div>
+                <div class="drink-info">
+                    <div class="drink-name">Espresso Martini</div>
+                    <div class="drink-description">Rich vodka, fresh espresso, coffee liqueur - a perfect pick-me-up</div>
+                    <div class="price-serving">
+                        <span class="price">R65.00 <small>ZAR</small></span>
+                        <span class="serving-size">🍸 180ml serving</span>
+                    </div>
+                    
+                    <div class="extras-section">
+                        <h3>✨ Add extras to your drink <span class="selected-count">0</span></h3>
+                        <div class="extras-checklist">
+                            <div class="extra-item">
+                                <input type="checkbox" class="extra-checkbox" data-name="Extra espresso shot" data-price="8.50">
+                                <span class="custom-checkbox"><span class="checkmark"></span></span>
+                                <label><span>☕ Extra espresso shot - double the caffeine kick</span><span class="extra-price">+R8.50</span></label>
+                            </div>
+                            <div class="extra-item">
+                                <input type="checkbox" class="extra-checkbox" data-name="Chocolate shavings" data-price="5.00">
+                                <span class="custom-checkbox"><span class="checkmark"></span></span>
+                                <label><span>🍫 Chocolate shavings - decadent dark chocolate garnish</span><span class="extra-price">+R5.00</span></label>
+                            </div>
+                            <div class="extra-item">
+                                <input type="checkbox" class="extra-checkbox" data-name="Vanilla syrup" data-price="6.00">
+                                <span class="custom-checkbox"><span class="checkmark"></span></span>
+                                <label><span>🌿 Vanilla syrup - smooth vanilla sweetness</span><span class="extra-price">+R6.00</span></label>
+                            </div>
+                            <div class="extra-item">
+                                <input type="checkbox" class="extra-checkbox" data-name="Caramel drizzle" data-price="5.50">
+                                <span class="custom-checkbox"><span class="checkmark"></span></span>
+                                <label><span>🍯 Caramel drizzle - rich buttery caramel</span><span class="extra-price">+R5.50</span></label>
+                            </div>
+                            <div class="extra-item">
+                                <input type="checkbox" class="extra-checkbox" data-name="Whipped cream topping" data-price="7.00">
+                                <span class="custom-checkbox"><span class="checkmark"></span></span>
+                                <label><span>🍦 Whipped cream topping - light and airy cream</span><span class="extra-price">+R7.00</span></label>
+                            </div>
+                        </div>
+                        <div class="total-section">
+                            <span>💰 Drink total:</span>
+                            <span class="total-amount">R65.00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>📝 Special requests:</label>
+                        <textarea class="note-input" rows="2" placeholder="e.g., extra strong, less sugar, oat milk option..."></textarea>
+                    </div>
+                    <button class="add-to-cart-btn">🛒 Add to Cart · R65.00</button>
+                </div>
+            </div>
+
+            <!-- Drink 2: Mojito -->
+            <div class="drink-card" data-drink-id="2" data-drink-name="Mojito" data-base-price="58.00">
+                <div class="drink-image-container">
+                    <img class="drink-image" src="images/Mojito.webp" alt="Mojito" onerror="this.parentElement.style.background='linear-gradient(135deg, #f5e6d3, #e8d4bc)'; this.style.display='none'; this.parentElement.innerHTML='<div style=\'display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;\'><div style=\'font-size:4em;\'>🌿🍹</div><div style=\'color:#8b7355;margin-top:10px;\'>Mojito</div><div style=\'font-size:0.8em;color:#b48c5c;\'>📸 Image coming soon</div></div>' + (this.parentElement.querySelector('.drink-badge') ? this.parentElement.querySelector('.drink-badge').outerHTML : '') + (this.parentElement.querySelector('.drink-icon-overlay') ? this.parentElement.querySelector('.drink-icon-overlay').outerHTML : '')">
+                    <span class="drink-badge">CLASSIC</span>
+                    <div class="drink-icon-overlay">🌿</div>
+                </div>
+                <div class="drink-info">
+                    <div class="drink-name">Mojito</div>
+                    <div class="drink-description">Fresh mint, lime, white rum, soda water - refreshing and crisp</div>
+                    <div class="price-serving">
+                        <span class="price">R58.00 <small>ZAR</small></span>
+                        <span class="serving-size">🍹 250ml serving</span>
+                    </div>
+                    
+                    <div class="extras-section">
+                        <h3>✨ Add extras to your drink <span class="selected-count">0</span></h3>
+                        <div class="extras-checklist">
+                            <div class="extra-item">
+                                <input type="checkbox" class="extra-checkbox" data-name="Extra fresh mint" data-price="4.50">
+                                <span class="custom-checkbox"><span class="checkmark"></span></span>
+                                <label><span>🌱 Extra fresh mint - double the minty freshness</span><span class="extra-price">+R4.50</span></label>
+                            </div>
+                            <div class="extra-item">
+                                <input type="checkbox" class="extra-checkbox" data-name="Passion fruit purée" data-price="8.00">
+                                <span class="custom-checkbox"><span class="checkmark"></span></span>
+                                <label><span>🥭 Passion fruit purée - tropical sweetness</span><span class="extra-price">+R8.00</span></label>
+                            </div>
+                            <div class="extra-item">
+                                <input type="checkbox" class="extra-checkbox" data-name="Ginger syrup" data-price="6.00">
+                                <span class="custom-checkbox"><span class="checkmark"></span></span>
+                                <label><span> Ginger syrup - spicy ginger kick</span><span class="extra-price">+R6.00</span></label>
+                            </div>
+                            <div class="extra-item">
+                                <input type="checkbox" class="extra-checkbox" data-name="Fresh berries" data-price="7.50">
+                                <span class="custom-checkbox"><span class="checkmark"></span></span>
+                                <label><span>🍓 Fresh berries - mixed berry medley</span><span class="extra-price">+R7.50</span></label>
+                            </div>
+                            <div class="extra-item">
+                                <input type="checkbox" class="extra-checkbox" data-name="Coconut rum upgrade" data-price="10.00">
+                                <span class="custom-checkbox"><span class="checkmark"></span></span>
+                                <label><span>🥥 Coconut rum upgrade - tropical twist</span><span class="extra-price">+R10.00</span></label>
+                            </div>
+                        </div>
+                        <div class="total-section">
+                            <span>💰 Drink total:</span>
+                            <span class="total-amount">R58.00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>📝 Special requests:</label>
+                        <textarea class="note-input" rows="2" placeholder="e.g., extra mint, less ice, no sugar..."></textarea>
+                    </div>
+                    <button class="add-to-cart-btn">🛒 Add to Cart · R58.00</button>
+                </div>
+            </div>
+
+            <!-- Drink 3: Strawberry Daiquiri -->
+            <div class="drink-card" data-drink-id="3" data-drink-name="Strawberry Daiquiri" data-base-price="45.00">
+                <div class="drink-image-container">
+                    <img class="drink-image" src="images/Strawberry%20Daiquiri.webp" alt="Strawberry Daiquiri" onerror="this.parentElement.style.background='linear-gradient(135deg, #f5e6d3, #e8d4bc)'; this.style.display='none'; this.parentElement.innerHTML='<div style=\'display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;\'><div style=\'font-size:4em;\'>🍓🍹</div><div style=\'color:#8b7355;margin-top:10px;\'>Strawberry Daiquiri</div><div style=\'font-size:0.8em;color:#b48c5c;\'>📸 Image coming soon</div></div>' + (this.parentElement.querySelector('.drink-badge') ? this.parentElement.querySelector('.drink-badge').outerHTML : '') + (this.parentElement.querySelector('.drink-icon-overlay') ? this.parentElement.querySelector('.drink-icon-overlay').outerHTML : '')">
+                    <span class="drink-badge">MOCKTAIL</span>
+                    <div class="drink-icon-overlay">🍓</div>
+                </div>
+                <div class="drink-info">
+                    <div class="drink-name">Strawberry Daiquiri</div>
+                    <div class="drink-description">Fresh strawberries, lime, sugar cane - non-alcoholic and refreshing</div>
+                    <div class="price-serving">
+                        <span class="price">R45.00 <small>ZAR</small></span>
+                        <span class="serving-size">🍹 250ml serving</span>
+                    </div>
+                    
+                    <div class="extras-section">
+                        <h3>✨ Add extras to your drink <span class="selected-count">0</span></h3>
+                        <div class="extras-checklist">
+                            <div class="extra-item">
+                                <input type="checkbox" class="extra-checkbox" data-name="Fresh strawberry slices" data-price="6.00">
+                                <span class="custom-checkbox"><span class="checkmark"></span></span>
+                                <label><span>🍓 Fresh strawberry slices - extra fruit garnish</span><span class="extra-price">+R6.00</span></label>
+                            </div>
+                            <div class="extra-item">
+                                <input type="checkbox" class="extra-checkbox" data-name="Mango purée swirl" data-price="7.00">
+                                <span class="custom-checkbox"><span class="checkmark"></span></span>
+                                <label><span>🥭 Mango purée swirl - sweet mango flavor</span><span class="extra-price">+R7.00</span></label>
+                            </div>
+                            <div class="extra-item">
+                                <input type="checkbox" class="extra-checkbox" data-name="Coconut cream" data-price="8.00">
+                                <span class="custom-checkbox"><span class="checkmark"></span></span>
+                                <label><span>🥥 Coconut cream - creamy coconut texture</span><span class="extra-price">+R8.00</span></label>
+                            </div>
+                            <div class="extra-item">
+                                <input type="checkbox" class="extra-checkbox" data-name="Sparkling water top" data-price="4.00">
+                                <span class="custom-checkbox"><span class="checkmark"></span></span>
+                                <label><span>💧 Sparkling water top - extra fizz</span><span class="extra-price">+R4.00</span></label>
+                            </div>
+                            <div class="extra-item">
+                                <input type="checkbox" class="extra-checkbox" data-name="Fresh basil leaves" data-price="5.00">
+                                <span class="custom-checkbox"><span class="checkmark"></span></span>
+                                <label><span>🌿 Fresh basil leaves - aromatic herb garnish</span><span class="extra-price">+R5.00</span></label>
+                            </div>
+                        </div>
+                        <div class="total-section">
+                            <span>💰 Drink total:</span>
+                            <span class="total-amount">R45.00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>📝 Special requests:</label>
+                        <textarea class="note-input" rows="2" placeholder="e.g., extra strawberries, less sweet..."></textarea>
+                    </div>
+                    <button class="add-to-cart-btn">🛒 Add to Cart · R45.00</button>
+                </div>
+            </div>
+
+            <!-- Drink 4: Old Fashioned -->
+            <div class="drink-card" data-drink-id="4" data-drink-name="Old Fashioned" data-base-price="72.00">
+                <div class="drink-image-container">
+                    <img class="drink-image" src="images/Old%20Fashioned.webp" alt="Old Fashioned" onerror="this.parentElement.style.background='linear-gradient(135deg, #f5e6d3, #e8d4bc)'; this.style.display='none'; this.parentElement.innerHTML='<div style=\'display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;\'><div style=\'font-size:4em;\'>🥃✨</div><div style=\'color:#8b7355;margin-top:10px;\'>Old Fashioned</div><div style=\'font-size:0.8em;color:#b48c5c;\'>📸 Image coming soon</div></div>' + (this.parentElement.querySelector('.drink-badge') ? this.parentElement.querySelector('.drink-badge').outerHTML : '') + (this.parentElement.querySelector('.drink-icon-overlay') ? this.parentElement.querySelector('.drink-icon-overlay').outerHTML : '')">
+                    <span class="drink-badge">PREMIUM</span>
+                    <div class="drink-icon-overlay">🥃</div>
+                </div>
+                <div class="drink-info">
+                    <div class="drink-name">Old Fashioned</div>
+                    <div class="drink-description">Bourbon, bitters, sugar cube, orange zest - timeless classic</div>
+                    <div class="price-serving">
+                        <span class="price">R72.00 <small>ZAR</small></span>
+                        <span class="serving-size">🥃 150ml serving</span>
+                    </div>
+                    
+                    <div class="extras-section">
+                        <h3>✨ Add extras to your drink <span class="selected-count">0</span></h3>
+                        <div class="extras-checklist">
+                            <div class="extra-item">
+                                <input type="checkbox" class="extra-checkbox" data-name="Premium bourbon upgrade" data-price="15.00">
+                                <span class="custom-checkbox"><span class="checkmark"></span></span>
+                                <label><span>🏆 Premium bourbon upgrade - top-shelf bourbon</span><span class="extra-price">+R15.00</span></label>
+                            </div>
+                            <div class="extra-item">
+                                <input type="checkbox" class="extra-checkbox" data-name="Luxardo cherry" data-price="8.00">
+                                <span class="custom-checkbox"><span class="checkmark"></span></span>
+                                <label><span>🍒 Luxardo cherry - premium Italian cherry</span><span class="extra-price">+R8.00</span></label>
+                            </div>
+                            <div class="extra-item">
+                                <input type="checkbox" class="extra-checkbox" data-name="Orange peel twist" data-price="4.00">
+                                <span class="custom-checkbox"><span class="checkmark"></span></span>
+                                <label><span>🍊 Orange peel twist - fresh citrus aroma</span><span class="extra-price">+R4.00</span></label>
+                            </div>
+                            <div class="extra-item">
+                                <input type="checkbox" class="extra-checkbox" data-name="Smoked cinnamon stick" data-price="6.00">
+                                <span class="custom-checkbox"><span class="checkmark"></span></span>
+                                <label><span>🔥 Smoked cinnamon stick - aromatic smokiness</span><span class="extra-price">+R6.00</span></label>
+                            </div>
+                            <div class="extra-item">
+                                <input type="checkbox" class="extra-checkbox" data-name="Chocolate bitters" data-price="5.00">
+                                <span class="custom-checkbox"><span class="checkmark"></span></span>
+                                <label><span>🍫 Chocolate bitters - rich chocolate notes</span><span class="extra-price">+R5.00</span></label>
+                            </div>
+                        </div>
+                        <div class="total-section">
+                            <span>💰 Drink total:</span>
+                            <span class="total-amount">R72.00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>📝 Special requests:</label>
+                        <textarea class="note-input" rows="2" placeholder="e.g., extra bitters, less sweet..."></textarea>
+                    </div>
+                    <button class="add-to-cart-btn">🛒 Add to Cart · R72.00</button>
+                </div>
+            </div>
+
+            <!-- Drink 5: Aperol Spritz -->
+            <div class="drink-card" data-drink-id="5" data-drink-name="Aperol Spritz" data-base-price="62.00">
+                <div class="drink-image-container">
+                    <img class="drink-image" src="images/Aperol%20Spritz.webp" alt="Aperol Spritz" onerror="this.parentElement.style.background='linear-gradient(135deg, #f5e6d3, #e8d4bc)'; this.style.display='none'; this.parentElement.innerHTML='<div style=\'display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;\'><div style=\'font-size:4em;\'>🍊🥂</div><div style=\'color:#8b7355;margin-top:10px;\'>Aperol Spritz</div><div style=\'font-size:0.8em;color:#b48c5c;\'>📸 Image coming soon</div></div>' + (this.parentElement.querySelector('.drink-badge') ? this.parentElement.querySelector('.drink-badge').outerHTML : '') + (this.parentElement.querySelector('.drink-icon-overlay') ? this.parentElement.querySelector('.drink-icon-overlay').outerHTML : '')">
+                    <span class="drink-badge">CLASSIC</span>
+                    <div class="drink-icon-overlay">🍊</div>
+                </div>
+                <div class="drink-info">
+                    <div class="drink-name">Aperol Spritz</div>
+                    <div class="drink-description">Aperol, prosecco, soda water, orange slice - vibrant and refreshing</div>
+                    <div class="price-serving">
+                        <span class="price">R62.00 <small>ZAR</small></span>
+                        <span class="serving-size">🥂 200ml serving</span>
+                    </div>
+                    
+                    <div class="extras-section">
+                        <h3>✨ Add extras to your drink <span class="selected-count">0</span></h3>
+                        <div class="extras-checklist">
+                            <div class="extra-item">
+                                <input type="checkbox" class="extra-checkbox" data-name="Fresh orange slices" data-price="5.00">
+                                <span class="custom-checkbox"><span class="checkmark"></span></span>
+                                <label><span>🍊 Fresh orange slices - extra citrus garnish</span><span class="extra-price">+R5.00</span></label>
+                            </div>
+                            <div class="extra-item">
+                                <input type="checkbox" class="extra-checkbox" data-name="Blood orange syrup" data-price="7.00">
+                                <span class="custom-checkbox"><span class="checkmark"></span></span>
+                                <label><span>🍊 Blood orange syrup - deep citrus sweetness</span><span class="extra-price">+R7.00</span></label>
+                            </div>
+                            <div class="extra-item">
+                                <input type="checkbox" class="extra-checkbox" data-name="Rosemary sprig" data-price="4.50">
+                                <span class="custom-checkbox"><span class="checkmark"></span></span>
+                                <label><span>🌿 Rosemary sprig - aromatic herb garnish</span><span class="extra-price">+R4.50</span></label>
+                            </div>
+                            <div class="extra-item">
+                                <input type="checkbox" class="extra-checkbox" data-name="Extra prosecco" data-price="12.00">
+                                <span class="custom-checkbox"><span class="checkmark"></span></span>
+                                <label><span>🥂 Extra prosecco - double the bubbles</span><span class="extra-price">+R12.00</span></label>
+                            </div>
+                            <div class="extra-item">
+                                <input type="checkbox" class="extra-checkbox" data-name="Edible flower garnish" data-price="6.00">
+                                <span class="custom-checkbox"><span class="checkmark"></span></span>
+                                <label><span>🌸 Edible flower garnish - beautiful presentation</span><span class="extra-price">+R6.00</span></label>
+                            </div>
+                        </div>
+                        <div class="total-section">
+                            <span>💰 Drink total:</span>
+                            <span class="total-amount">R62.00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>📝 Special requests:</label>
+                        <textarea class="note-input" rows="2" placeholder="e.g., extra prosecco, less soda..."></textarea>
+                    </div>
+                    <button class="add-to-cart-btn">🛒 Add to Cart · R62.00</button>
+                </div>
+            </div>
+
+            <!-- Drink 6: Pinot Noir -->
+            <div class="drink-card" data-drink-id="6" data-drink-name="Pinot Noir" data-base-price="55.00">
+                <div class="drink-image-container">
+                    <img class="drink-image" src="images/Pinot%20Noir.webp" alt="Pinot Noir" onerror="this.parentElement.style.background='linear-gradient(135deg, #f5e6d3, #e8d4bc)'; this.style.display='none'; this.parentElement.innerHTML='<div style=\'display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;\'><div style=\'font-size:4em;\'>🍷✨</div><div style=\'color:#8b7355;margin-top:10px;\'>Pinot Noir</div><div style=\'font-size:0.8em;color:#b48c5c;\'>📸 Image coming soon</div></div>' + (this.parentElement.querySelector('.drink-badge') ? this.parentElement.querySelector('.drink-badge').outerHTML : '') + (this.parentElement.querySelector('.drink-icon-overlay') ? this.parentElement.querySelector('.drink-icon-overlay').outerHTML : '')">
+                    <span class="drink-badge">PREMIUM</span>
+                    <div class="drink-icon-overlay">🍷</div>
+                </div>
+                <div class="drink-info">
+                    <div class="drink-name">Pinot Noir</div>
+                    <div class="drink-description">Elegant red wine with notes of cherry and spice - smooth finish</div>
+                    <div class="price-serving">
+                        <span class="price">R55.00 <small>ZAR</small></span>
+                        <span class="serving-size">🍷 175ml serving</span>
+                    </div>
+                    
+                    <div class="extras-section">
+                        <h3>✨ Add extras to your drink <span class="selected-count">0</span></h3>
+                        <div class="extras-checklist">
+                            <div class="extra-item">
+                                <input type="checkbox" class="extra-checkbox" data-name="Cheese pairing board" data-price="25.00">
+                                <span class="custom-checkbox"><span class="checkmark"></span></span>
+                                <label><span>🧀 Cheese pairing board - artisan cheese selection</span><span class="extra-price">+R25.00</span></label>
+                            </div>
+                            <div class="extra-item">
+                                <input type="checkbox" class="extra-checkbox" data-name="Dark chocolate squares" data-price="12.00">
+                                <span class="custom-checkbox"><span class="checkmark"></span></span>
+                                <label><span>🍫 Dark chocolate squares - premium Belgian chocolate</span><span class="extra-price">+R12.00</span></label>
+                            </div>
+                            <div class="extra-item">
+                                <input type="checkbox" class="extra-checkbox" data-name="Olive & nut mix" data-price="15.00">
+                                <span class="custom-checkbox"><span class="checkmark"></span></span>
+                                <label><span> Olive & nut mix - savory snack pairing</span><span class="extra-price">+R15.00</span></label>
+                            </div>
+                            <div class="extra-item">
+                                <input type="checkbox" class="extra-checkbox" data-name="Decanter service" data-price="8.00">
+                                <span class="custom-checkbox"><span class="checkmark"></span></span>
+                                <label><span>🍷 Decanter service - aerated for better taste</span><span class="extra-price">+R8.00</span></label>
+                            </div>
+                            <div class="extra-item">
+                                <input type="checkbox" class="extra-checkbox" data-name="Premium vintage upgrade" data-price="20.00">
+                                <span class="custom-checkbox"><span class="checkmark"></span></span>
+                                <label><span>🏆 Premium vintage upgrade - reserve collection</span><span class="extra-price">+R20.00</span></label>
+                            </div>
+                        </div>
+                        <div class="total-section">
+                            <span>💰 Drink total:</span>
+                            <span class="total-amount">R55.00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>📝 Special requests:</label>
+                        <textarea class="note-input" rows="2" placeholder="e.g., room temperature, decanted..."></textarea>
+                    </div>
+                    <button class="add-to-cart-btn">🛒 Add to Cart · R55.00</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fixed Bottom Cart Bar -->
+    <div class="cart-bar" id="cartBar">
+        <div class="cart-info">
+            <span class="cart-items-count" id="cartItemsCount">0 items</span>
+            <div>
+                <span class="cart-total-label">Total:</span>
+                <span class="cart-total" id="cartTotalAmount">R0.00</span>
+            </div>
+            <button class="clear-cart-btn" id="clearCartBtn">Clear Cart</button>
+        </div>
+        <button class="order-now-btn" id="globalOrderBtn">🛎️ Place Order Now</button>
+    </div>
+
+    <div id="toastNotification" class="toast-message"></div>
+
+    <footer>
+        🍸 craft cocktails made with premium ingredients · ask about our wine pairing recommendations
+    </footer>
+
+    <script>
+        // Cart array
+        let cart = [];
+        
+        // DOM elements
+        const cartItemsCountSpan = document.getElementById('cartItemsCount');
+        const cartTotalAmountSpan = document.getElementById('cartTotalAmount');
+        const clearCartBtn = document.getElementById('clearCartBtn');
+        const globalOrderBtn = document.getElementById('globalOrderBtn');
+        const toast = document.getElementById('toastNotification');
+        let toastTimeout = null;
+        
+        // Function to show toast message
+        function showToastMessage(message, duration = 2000) {
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toast.style.opacity = '1';
+            toast.style.transform = 'translateX(-50%) scale(1)';
+            toast.textContent = message;
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(-50%) scale(0.9)';
+            }, duration);
+        }
+        
+        // Function to calculate drink total
+        function calculateDrinkTotal(drinkCard) {
+            const checkboxes = drinkCard.querySelectorAll('.extra-checkbox:checked');
+            let extrasTotal = 0;
+            checkboxes.forEach(cb => {
+                extrasTotal += parseFloat(cb.dataset.price);
+            });
+            const basePrice = parseFloat(drinkCard.dataset.basePrice);
+            return basePrice + extrasTotal;
+        }
+        
+        // Function to update drink's own total display
+        function updateDrinkTotalDisplay(drinkCard) {
+            const total = calculateDrinkTotal(drinkCard);
+            const totalSpan = drinkCard.querySelector('.total-amount');
+            if (totalSpan) {
+                totalSpan.textContent = `R${total.toFixed(2)}`;
+            }
+            const selectedCount = drinkCard.querySelectorAll('.extra-checkbox:checked').length;
+            const counterSpan = drinkCard.querySelector('.selected-count');
+            if (counterSpan) {
+                counterSpan.textContent = selectedCount;
+                if (selectedCount > 0) {
+                    counterSpan.style.animation = 'pop 0.3s ease';
+                    setTimeout(() => {
+                        counterSpan.style.animation = '';
+                    }, 300);
+                }
+            }
+        }
+        
+        // Function to update global cart display
+        function updateGlobalCart() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalAmount = cart.reduce((sum, item) => sum + item.totalPrice, 0);
+            
+            cartItemsCountSpan.textContent = `${totalItems} item${totalItems !== 1 ? 's' : ''}`;
+            cartTotalAmountSpan.textContent = `R${totalAmount.toFixed(2)}`;
+        }
+        
+        // Function to add item to cart
+        function addToCart(drinkId, drinkName, drinkTotal, selectedExtras, specialRequest) {
+            const existingItem = cart.find(item => 
+                item.drinkId === drinkId && 
+                JSON.stringify(item.extras) === JSON.stringify(selectedExtras)
+            );
+            
+            if (existingItem) {
+                existingItem.quantity++;
+                existingItem.totalPrice = existingItem.unitPrice * existingItem.quantity;
+                showToastMessage(`✓ Added another ${drinkName} to cart!`, 1200);
+            } else {
+                cart.push({
+                    drinkId: drinkId,
+                    name: drinkName,
+                    unitPrice: drinkTotal,
+                    quantity: 1,
+                    totalPrice: drinkTotal,
+                    extras: selectedExtras,
+                    specialRequest: specialRequest
+                });
+                showToastMessage(`✓ Added ${drinkName} to cart!`, 1200);
+            }
+            
+            updateGlobalCart();
+        }
+        
+        // Add event listeners to all drink cards
+        document.querySelectorAll('.drink-card').forEach(card => {
+            // Add to cart button
+            const addBtn = card.querySelector('.add-to-cart-btn');
+            addBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const drinkId = parseInt(card.dataset.drinkId);
+                const drinkName = card.dataset.drinkName;
+                
+                // Get selected extras
+                const selectedCheckboxes = card.querySelectorAll('.extra-checkbox:checked');
+                const selectedExtras = [];
+                let drinkTotal = parseFloat(card.dataset.basePrice);
+                
+                selectedCheckboxes.forEach(cb => {
+                    const extraName = cb.dataset.name;
+                    const extraPrice = parseFloat(cb.dataset.price);
+                    selectedExtras.push({ name: extraName, price: extraPrice });
+                    drinkTotal += extraPrice;
+                });
+                
+                // Get special requests
+                const notesTextarea = card.querySelector('.note-input');
+                const specialRequest = notesTextarea.value.trim();
+                
+                // Add to cart
+                addToCart(drinkId, drinkName, drinkTotal, selectedExtras, specialRequest);
+                
+                // Animate button
+                this.style.transform = 'scale(0.96)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+            });
+            
+            // Extra item clicks (click anywhere on the extra item)
+            const extraItems = card.querySelectorAll('.extra-item');
+            extraItems.forEach(item => {
+                item.addEventListener('click', function(event) {
+                    const checkbox = this.querySelector('.extra-checkbox');
+                    if (checkbox) {
+                        checkbox.checked = !checkbox.checked;
+                        const changeEvent = new Event('change', { bubbles: true });
+                        checkbox.dispatchEvent(changeEvent);
+                        
+                        const extraName = checkbox.dataset.name;
+                        const extraPrice = parseFloat(checkbox.dataset.price);
+                        
+                        if (checkbox.checked) {
+                            showToastMessage(`✓ Added: ${extraName} +R${extraPrice.toFixed(2)}`, 1000);
+                        } else {
+                            showToastMessage(`✗ Removed: ${extraName}`, 1000);
+                        }
+                        
+                        updateDrinkTotalDisplay(card);
+                    }
+                });
+            });
+            
+            // Checkbox change events
+            const checkboxes = card.querySelectorAll('.extra-checkbox');
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    updateDrinkTotalDisplay(card);
+                    const total = calculateDrinkTotal(card);
+                    addBtn.innerHTML = `🛒 Add to Cart · R${total.toFixed(2)}`;
+                });
+            });
+        });
+        
+        // Clear cart
+        clearCartBtn.addEventListener('click', () => {
+            if (cart.length === 0) {
+                showToastMessage('Cart is already empty!', 1500);
+                return;
+            }
+            cart = [];
+            updateGlobalCart();
+            showToastMessage('🧹 Cart cleared!', 1500);
+        });
+        
+        // Global order button
+        globalOrderBtn.addEventListener('click', () => {
+            if (cart.length === 0) {
+                showToastMessage('Your cart is empty! Add some drinks first.', 2000);
+                return;
+            }
+            
+            const totalAmount = cart.reduce((sum, item) => sum + item.totalPrice, 0);
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            // Build order summary
+            let summary = `🍸 ORDER SUMMARY\n━━━━━━━━━━━━━━━━━━━━━━━━━\n\n`;
+            summary += `📋 ORDER DETAILS:\n`;
+            
+            cart.forEach((item, idx) => {
+                summary += `\n${idx + 1}. ${item.quantity}x ${item.name}\n`;
+                summary += `   Unit price: R${item.unitPrice.toFixed(2)}\n`;
+                if (item.extras.length > 0) {
+                    summary += `   ✨ Extras:\n`;
+                    item.extras.forEach(extra => {
+                        summary += `      • ${extra.name} (+R${extra.price.toFixed(2)})\n`;
+                    });
+                }
+                if (item.specialRequest) {
+                    summary += `   📝 Notes: "${item.specialRequest}"\n`;
+                }
+                summary += `   Subtotal: R${item.totalPrice.toFixed(2)}\n`;
+            });
+            
+            summary += `\n━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+            summary += `📊 TOTAL ITEMS: ${totalItems}\n`;
+            summary += `💰 GRAND TOTAL: R${totalAmount.toFixed(2)}\n`;
+            summary += `━━━━━━━━━━━━━━━━━━━━━━━━━\n\n`;
+            summary += `✅ ORDER PLACED SUCCESSFULLY!\n⏱️ Estimated wait: 10-15 minutes\n🙏 Thank you for your order!`;
+            
+            alert(summary);
+            
+            // Clear cart after order
+            cart = [];
+            updateGlobalCart();
+            showToastMessage(`🎉 Order placed! Total: R${totalAmount.toFixed(2)}`, 3000);
+        });
+        
+        // Initialize all totals
+        document.querySelectorAll('.drink-card').forEach(card => {
+            updateDrinkTotalDisplay(card);
+        });
+        
+        // Welcome message
+        setTimeout(() => {
+            showToastMessage('✨ Click anywhere on an extra (including the price) to customize your drink!', 3000);
+        }, 500);
+    </script>
+   
+        
+    </body>
+</html>
